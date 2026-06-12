@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLUS HUB — Gadgets at its finest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --paper:#FAF9F6;
+    --deep-blue:#10245C;
+    --deep-blue-soft:#243A78;
+    --lemon:#D8FF4F;
+    --lemon-deep:#A9CC2A;
+    --ink:#10245C;
+    --muted:#6b7494;
+    --line:#e7e7e0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Source Sans 3',Arial,sans-serif;
+    background:var(--white);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:17px;
+  }
+  a{text-decoration:none;color:inherit;}
+  h1,h2,h3,.logo,.eyebrow{font-family:'Fraunces',serif;}
+
+  /* Header */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:24px 6%;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+    z-index:100;
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-size:1.6rem;font-weight:700;letter-spacing:0.5px;
+    color:var(--deep-blue);
+  }
+  .logo .plus{font-style:italic;font-weight:500;color:var(--lemon-deep);}
+  nav ul{display:flex;gap:36px;list-style:none;}
+  nav a{font-weight:500;font-size:0.95rem;color:var(--deep-blue);transition:color .2s;
+    padding-bottom:4px;border-bottom:1px solid transparent;}
+  nav a:hover{border-color:var(--lemon-deep);}
+
+  /* Hero */
+  .hero{
+    margin-top:88px;
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;
+    padding:80px 6% 60px;
+    background:var(--white);
+    color:var(--ink);
+    min-height:80vh;
+    gap:60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-text{flex:1.1;min-width:320px;z-index:2;}
+  .hero-text .eyebrow{
+    display:inline-block;
+    color:var(--deep-blue);
+    font-style:italic;
+    font-weight:500;
+    font-size:1.05rem;
+    margin-bottom:20px;
+    border-bottom:2px solid var(--lemon);
+    padding-bottom:4px;
+  }
+  .hero-text h1{
+    font-size:clamp(2.8rem,6.5vw,5.2rem);
+    font-weight:500;line-height:1.05;margin-bottom:28px;
+    letter-spacing:-1px;
+  }
+  .hero-text h1 .accent{
+    font-style:italic;font-weight:300;
+    color:var(--deep-blue-soft);
+    position:relative;
+    display:inline-block;
+  }
+  .hero-text h1 .accent::after{
+    content:'';position:absolute;left:-4px;right:-4px;bottom:6px;height:14px;
+    background:var(--lemon);z-index:-1;opacity:0.7;
+  }
+  .hero-text p{
+    color:var(--muted);max-width:460px;margin-bottom:36px;font-size:1.1rem;
+  }
+  .btn-primary{
+    display:inline-block;background:var(--deep-blue);color:var(--white);
+    padding:17px 40px;border-radius:2px;font-weight:600;font-size:0.95rem;
+    letter-spacing:0.5px;
+    transition:background .25s, transform .2s;
+  }
+  .btn-primary:hover{background:var(--deep-blue-soft);transform:translateY(-2px);}
+
+  .hero-image{
+    flex:1.2;min-width:320px;display:flex;justify-content:center;align-items:center;
+    z-index:2;position:relative;
+  }
+  .hero-image .frame{
+    position:relative;width:100%;max-width:560px;
+    aspect-ratio:1/1;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-image .frame::before{
+    content:'';position:absolute;
+    width:88%;height:88%;
+    background:var(--lemon);
+    border-radius:50%;
+    z-index:0;
+    opacity:0.55;
+  }
+  .hero-image .frame::after{
+    content:'';position:absolute;
+    width:60%;height:60%;
+    border:1px solid var(--deep-blue);
+    border-radius:50%;
+    z-index:0;
+    opacity:0.08;
+    top:6%;right:4%;
+  }
+  .hero-image img{
+    width:100%;display:block;
+    position:relative;z-index:1;
+    filter:drop-shadow(0 25px 45px rgba(16,36,92,0.18));
+  }
+
+  /* Showcase strip */
+  .showcase{
+    display:flex;flex-wrap:wrap;
+  }
+  .showcase-panel{
+    flex:1;min-width:300px;position:relative;overflow:hidden;
+    min-height:380px;
+  }
+  .showcase-panel img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .6s ease;
+  }
+  .showcase-panel:hover img{transform:scale(1.04);}
+  .showcase-panel .caption{
+    position:absolute;left:28px;bottom:28px;z-index:2;
+    color:var(--white);
+  }
+  .showcase-panel .caption .eyebrow-label{
+    font-style:italic;color:var(--lemon);font-size:0.95rem;margin-bottom:6px;display:block;
+  }
+  .showcase-panel .caption h3{
+    font-size:1.6rem;font-weight:500;
+  }
+  .showcase-panel::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(16,36,92,0) 40%, rgba(16,36,92,0.55) 100%);
+    z-index:1;
+  }
+  .showcase-panel.light .caption{color:var(--deep-blue);}
+  .showcase-panel.light .caption .eyebrow-label{color:var(--lemon-deep);}
+  .showcase-panel.light::after{
+    background:linear-gradient(180deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.75) 100%);
+  }
+
+  /* Features */
+  .features{
+    padding:90px 6%;text-align:center;
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .features .eyebrow-label{
+    font-style:italic;color:var(--muted);font-size:0.95rem;margin-bottom:8px;display:block;
+  }
+  .features h2{
+    font-size:2.4rem;font-weight:500;margin-bottom:16px;color:var(--deep-blue);
+  }
+  .features .sub{color:var(--muted);margin-bottom:56px;max-width:480px;margin-left:auto;margin-right:auto;}
+  .feature-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;
+    text-align:left;
+  }
+  .feature-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:36px 28px;
+    transition:transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .feature-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 40px rgba(16,36,92,0.08);
+    border-color:var(--lemon-deep);
+  }
+  .feature-card .num{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:300;
+    font-size:1.1rem;color:var(--lemon-deep);margin-bottom:18px;display:block;
+  }
+  .feature-card h3{font-size:1.3rem;font-weight:500;margin-bottom:10px;color:var(--deep-blue);}
+  .feature-card p{color:var(--muted);font-size:0.98rem;}
+
+  /* CTA / Contact */
+  .contact{
+    background:var(--deep-blue);
+    color:var(--white);
+    padding:100px 6%;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact::before{
+    content:'';position:absolute;width:500px;height:500px;
+    border:1px solid rgba(216,255,79,0.15);border-radius:50%;
+    top:-250px;right:-150px;
+  }
+  .contact .eyebrow-label{
+    font-style:italic;color:var(--lemon);font-size:1rem;margin-bottom:12px;display:block;
+  }
+  .contact h2{font-size:2.6rem;font-weight:500;margin-bottom:18px;letter-spacing:-0.5px;}
+  .contact p{color:#b8c2e6;max-width:520px;margin:0 auto 48px;font-size:1.05rem;}
+  .contact-buttons{
+    display:flex;gap:20px;justify-content:center;flex-wrap:wrap;
+    position:relative;z-index:2;
+  }
+  .social-btn{
+    display:flex;align-items:center;gap:12px;
+    padding:17px 36px;border-radius:2px;font-weight:600;font-size:0.95rem;
+    letter-spacing:0.3px;
+    transition:transform .2s, box-shadow .2s, background .2s;
+  }
+  .social-btn svg{width:20px;height:20px;flex-shrink:0;}
+  .whatsapp{background:var(--lemon);color:var(--deep-blue);}
+  .whatsapp:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(216,255,79,0.25);}
+  .instagram{
+    background:transparent;color:var(--white);
+    border:1px solid rgba(255,255,255,0.3);
+  }
+  .instagram:hover{
+    transform:translateY(-2px);
+    border-color:var(--lemon);
+    background:rgba(216,255,79,0.06);
+  }
+
+  /* Footer */
+  footer{
+    padding:40px 6%;text-align:center;color:var(--muted);font-size:0.9rem;
+    background:var(--white);
+  }
+  footer .logo{justify-content:center;display:inline-block;margin-bottom:10px;font-size:1.3rem;}
+
+  @media (max-width:600px){
+    nav ul{gap:18px;}
+    nav{font-size:0.85rem;}
+    .hero{padding:60px 6% 50px;gap:40px;}
+    .hero-text h1{font-size:2.6rem;}
+    .hero-image .frame::before{top:14px;left:14px;right:-14px;bottom:-14px;}
+    .contact h2{font-size:2rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Plus<span class="plus">Hub</span></div>
+  <nav>
+    <ul>
+      <li><a href="#features">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Plus Hub — Curated Tech</span>
+    <h1>Gadgets <span class="accent">at its finest</span></h1>
+    <p>Discover premium smartphones, audio gear, wearables, and accessories — handpicked for performance, design, and durability.</p>
+    <a href="#contact" class="btn-primary">Shop the Collection</a>
+  </div>
+  <div class="hero-image">
+    <div class="frame">
+      <img src="img-hero.jpg" alt="A premium collection of Apple and gaming gadgets including iMac, iPad, iPhones, Apple Watches, AirPods, JBL speaker, and PS5">
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <span class="eyebrow-label">What sets us apart</span>
+  <h2>Why Plus Hub</h2>
+  <p class="sub">Quality tech, trusted service, every time.</p>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <span class="num">01</span>
+      <h3>Premium Quality</h3>
+      <p>Every gadget is tested and verified for top-tier performance before it reaches you.</p>
+    </div>
+    <div class="feature-card">
+      <span class="num">02</span>
+      <h3>Fast Delivery</h3>
+      <p>Quick, reliable shipping so you get your tech without the wait.</p>
+    </div>
+    <div class="feature-card">
+      <span class="num">03</span>
+      <h3>Trusted Support</h3>
+      <p>Real people on WhatsApp and Instagram, ready to help before and after your purchase.</p>
+    </div>
+  </div>
+</section>
+
+<section class="showcase">
+  <div class="showcase-panel">
+    <img src="img-collection.jpg" alt="Colorful collection of iPhones, MacBook, Apple Watches, and AirPods Pro">
+    <div class="caption">
+      <span class="eyebrow-label">New Arrivals</span>
+      <h3>This Season's Lineup</h3>
+    </div>
+  </div>
+  <div class="showcase-panel">
+    <img src="img-desk.jpg" alt="A premium desk setup with LG monitor, Mac mini, mechanical keyboard, and ambient lighting">
+    <div class="caption">
+      <span class="eyebrow-label">Setup Inspiration</span>
+      <h3>Build Your Workspace</h3>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <span class="eyebrow-label">Say hello</span>
+  <h2>Get in touch</h2>
+  <p>Have a question about a product or your order? Reach out to us directly on WhatsApp or follow us on Instagram for the latest drops.</p>
+  <div class="contact-buttons">
+    <a href="https://wa.me/10000000000" target="_blank" class="social-btn whatsapp">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.149-.149.347-.42.521-.61.173-.198.198-.396.297-.595.099-.198.05-.397-.05-.595-.099-.198-.546-1.31-.78-1.794-.232-.486-.482-.42-.668-.42-.173 0-.396-.025-.595-.025-.198 0-.52.075-.792.347-.272.273-1.04 1.016-1.04 2.474 0 1.46 1.065 2.873 1.213 3.072.149.198 2.105 3.21 5.1 4.27 3 1.063 3 .709 3.55.667.544-.04 1.756-.71 2.005-1.41.247-.694.247-1.29.173-1.413-.07-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.486 2 2 6.486 2 12c0 1.91.56 3.682 1.527 5.18L2 22l4.97-1.503A9.95 9.95 0 0012.004 22C17.523 22 22 17.514 22 12S17.523 2 12.004 2zm0 18.06a8.043 8.043 0 01-4.32-1.255l-.31-.19-3.02.914.957-2.95-.2-.32A8.04 8.04 0 013.96 12c0-4.443 3.6-8.04 8.043-8.04 4.443 0 8.04 3.597 8.04 8.04 0 4.443-3.597 8.06-8.04 8.06z"/></svg>
+      Chat on WhatsApp
+    </a>
+    <a href="https://instagram.com/plushub" target="_blank" class="social-btn instagram">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 1.802c-3.15 0-3.502.012-4.737.068-2.43.111-3.486 1.184-3.597 3.597-.056 1.234-.067 1.587-.067 4.737 0 3.15.011 3.503.067 4.737.111 2.41 1.164 3.486 3.597 3.597 1.235.056 1.586.069 4.737.069 3.15 0 3.503-.013 4.737-.069 2.428-.111 3.486-1.184 3.597-3.597.056-1.234.068-1.587.068-4.737 0-3.15-.012-3.502-.068-4.737-.11-2.413-1.165-3.486-3.597-3.597-1.234-.056-1.587-.068-4.737-.068zm0 3.064a5.971 5.971 0 110 11.942 5.971 5.971 0 010-11.942zm0 1.802a4.169 4.169 0 100 8.338 4.169 4.169 0 000-8.338zm6.406-2.205a1.44 1.44 0 110 2.881 1.44 1.44 0 010-2.881z"/></svg>
+      Follow on Instagram
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Plus<span class="plus">Hub</span></div>
+  <p>&copy; 2026 PLUS HUB. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
